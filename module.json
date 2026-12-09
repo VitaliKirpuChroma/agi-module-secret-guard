@@ -1,0 +1,22 @@
+{
+  "manifest": 1,
+  "id": "secret-guard",
+  "name": "Secret Guard",
+  "version": "0.1.0",
+  "description": "Finds leaked API keys, tokens, private keys and passwords in your code, git history and the agent's own messages, and stops them before they are sent or committed. 85+ detectors, all local.",
+  "author": "SINNON.NET",
+  "homepage": "https://github.com/VitaliKirpuChroma/agi-module-secret-guard",
+  "license": "MIT",
+  "run": ["python", "main.py"],
+  "needs": ["python"],
+  "ui": "/ui/",
+  "settings": [
+    {"key": "block_level", "label": "Block at", "type": "choice", "choices": ["high", "medium"], "default": "high", "help": "How sure a finding must be before the message hook and new pre-commit hooks block it. medium also blocks generic passwords and connection strings."},
+    {"key": "entropy", "label": "Entropy check", "type": "toggle", "default": "true", "help": "Also report random-looking strings next to words like key, secret or token."},
+    {"key": "max_file_kb", "label": "Largest file (KB)", "type": "number", "default": "2048", "help": "Files bigger than this are skipped by folder scans."},
+    {"key": "extra_ignore", "label": "Also skip", "default": "", "help": "File or folder names to skip, comma separated; * wildcards work (like *.snap, generated)."}
+  ],
+  "events": [
+    {"type": "secret_found", "about": "A scan found a secret it had not reported before (key: the finding's fingerprint, name: the detector, text: where)."}
+  ]
+}

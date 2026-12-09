@@ -1,0 +1,48 @@
+/* Secret Guard's page: severity colours, the tiles, the breakdown bars, the marked paste box and the hook switches. */
+:root { --sg-critical: var(--s-fail); --sg-high: var(--s-error); --sg-medium: var(--s-run); --sg-low: var(--ink-3); }
+.sg-tiles { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+.sg-tile { box-shadow: inset 0 3px 0 var(--line-2); padding: 12px 14px; }
+.sg-tile--total { box-shadow: inset 0 3px 0 var(--accent); }
+.sg-tile--critical { box-shadow: inset 0 3px 0 var(--sg-critical); cursor: pointer; }
+.sg-tile--high { box-shadow: inset 0 3px 0 var(--sg-high); cursor: pointer; }
+.sg-tile--medium { box-shadow: inset 0 3px 0 var(--sg-medium); cursor: pointer; }
+.sg-tile--low { box-shadow: inset 0 3px 0 var(--sg-low); cursor: pointer; }
+.sg-tile.is-on { background: var(--bg-3); outline: 1px double var(--accent); }
+.sg-tile--critical b { color: var(--sg-critical); }
+.sg-tile--high b { color: var(--sg-high); }
+.sg-sev { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+.sg-sev--critical { color: #fff; background: var(--sg-critical); }
+.sg-sev--high { color: var(--sg-high); background: color-mix(in srgb, var(--sg-high) 18%, transparent); }
+.sg-sev--medium { color: var(--sg-medium); background: color-mix(in srgb, var(--sg-medium) 18%, transparent); }
+.sg-sev--low { color: var(--ink-2); background: var(--bg-4); }
+.sg-preview { background: var(--bg-3); padding: 1px 6px; border-radius: 4px; }
+.sg-secret { min-width: 170px; }
+.sg-where { min-width: 160px; word-break: break-all; }
+.sg-target { max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sg-groups { display: grid; gap: 8px; }
+.sg-group { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; cursor: pointer; padding: 2px 4px; border-radius: 4px; }
+.sg-group:hover { background: var(--bg-3); }
+.sg-group .k-bar { grid-column: 1 / -1; height: 5px; }
+.sg-group__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sg-group__n { font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.sg-job { display: grid; gap: 8px; border-color: var(--accent-2); }
+.sg-msg { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sg-paste { width: 100%; min-height: 200px; }
+.sg-check { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.sg-h { margin: 0 0 6px; color: var(--ink-2); }
+.sg-marked { min-height: 80px; max-height: 50vh; overflow: auto; }
+.sg-marked:empty::before { content: "Secrets are marked here."; color: var(--ink-3); }
+.sg-mark { color: inherit; border-radius: 3px; padding: 0 2px; }
+.sg-mark--critical { background: color-mix(in srgb, var(--sg-critical) 35%, transparent); }
+.sg-mark--high { background: color-mix(in srgb, var(--sg-high) 35%, transparent); }
+.sg-mark--medium { background: color-mix(in srgb, var(--sg-medium) 30%, transparent); }
+.sg-mark--low { background: color-mix(in srgb, var(--ink) 15%, transparent); }
+.sg-mark.is-accepted { background: none; text-decoration: underline dotted; }
+.sg-switch { position: relative; display: inline-block; width: 34px; height: 18px; }
+.sg-switch input { opacity: 0; width: 0; height: 0; }
+.sg-switch i { position: absolute; inset: 0; background: var(--bg-4); border: 1px double var(--line-2); border-radius: 10px; cursor: pointer; transition: background .15s; }
+.sg-switch i::after { content: ""; position: absolute; width: 12px; height: 12px; left: 2px; top: 2px; border-radius: 50%; background: var(--ink-2); transition: transform .15s; }
+.sg-switch input:checked + i { background: var(--accent-2); border-color: var(--accent-2); }
+.sg-switch input:checked + i::after { transform: translateX(16px); background: #fff; }
+.sg-switch input:focus-visible + i { outline: 1px double var(--accent); }
+@media (max-width: 700px) { .sg-target { max-width: 200px; } }

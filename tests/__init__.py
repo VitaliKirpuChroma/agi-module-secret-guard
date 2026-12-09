@@ -1,0 +1,1 @@
+"""Secret Guard's tests."""
