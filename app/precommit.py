@@ -21,7 +21,7 @@ SOURCES = ("checks.py", "patterns.py", "engine.py", "diff.py")
 LAUNCHER = """#!/bin/sh
 # secret-guard-hook: written by Secret Guard. Remove it with its remove_precommit tool (or delete this file and secret-guard-hook.py).
 here=$(cd "$(dirname "$0")" && pwd)
-if [ -f "$here/pre-commit.secret-guard-chained" ]; then
+if [ -f "$here/pre-commit.secret-guard-chained" ] && [ -x "$here/pre-commit.secret-guard-chained" ]; then
   "$here/pre-commit.secret-guard-chained" "$@" || exit $?
 fi
 for py in "{python}" python3 python py; do

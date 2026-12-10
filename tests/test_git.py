@@ -125,6 +125,7 @@ class Precommit(GitBase):
         hooks.mkdir(exist_ok=True)
         foreign = "#!/bin/sh\necho ran > \"$(git rev-parse --show-toplevel)/foreign-ran.txt\"\nexit 0\n"
         (hooks / "pre-commit").write_text(foreign, encoding="utf-8", newline="\n")
+        (hooks / "pre-commit").chmod(0o755)
         self.assertIn("chain=true", self.c.error("install_precommit", {"path": str(repo)}))
         self.assertEqual((hooks / "pre-commit").read_text(encoding="utf-8"), foreign)
         self.assertIn("own earlier hook runs first", self.c.text("install_precommit", {"path": str(repo), "chain": True}))
