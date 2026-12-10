@@ -5,6 +5,10 @@
   const root = document.getElementById('app');
   const SEV = ['critical', 'high', 'medium', 'low'];
   const SEV_KIND = { critical: 'bad', high: 'warn', medium: 'info', low: '' };
+  // A link can open the paste box with text in it: #check&text=... (the text never leaves the page's address).
+  const linked = new URLSearchParams(location.hash.slice(1));
+  let linkedText = location.hash.startsWith('#check&') ? linked.get('text') || '' : '';
+  if (linkedText) history.replaceState(null, '', '#check');
   const state = { tab: 'findings', filters: { severity: '', detector: '', q: '' }, summary: null, watching: new Set() };
 
   const sevBadge = (s) => h('span', { class: 'sg-sev sg-sev--' + s, text: s });
@@ -149,6 +153,7 @@
       ], { empty: 'No secrets in this text.' }));
     }
     area.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 300); });
+    if (linkedText) { area.value = linkedText; linkedText = ''; setTimeout(run, 0); }
     return [h('div', { class: 'k-card' }, h('h2', { text: 'Check text before you share it' }), area, h('div', { class: 'k-row', style: { marginTop: '10px' } }, verdict, h('span', { class: 'k-grow' }), copy)),
       h('div', { class: 'k-grid sg-check' }, h('div', null, h('h3', { class: 'sg-h', text: 'Marked' }), marked), h('div', null, h('h3', { class: 'sg-h', text: 'Findings' }), listBox))];
   }
